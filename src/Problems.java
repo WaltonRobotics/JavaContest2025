@@ -1,5 +1,7 @@
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.*;
 
 public class Problems {
     /*
@@ -24,7 +26,8 @@ public class Problems {
     public static double[] convertTemperature(double celsius) {
         double[] answer = new double[2];
 
-        //Your code goes here
+        answer[0] = celsius + 273.15;
+        answer[1] = celsius * 1.80 + 32.00;
 
         return answer;
     }
@@ -60,7 +63,14 @@ public class Problems {
     public static int lateFee(int[] daysLate) {
         int answer = 0;
 
-        //Your code goes here
+        for(int x : daysLate) {
+            if (x == 1)
+                answer++;
+            else if (x >= 2 && x <= 5)
+                answer += 2 * x;
+            else
+                answer += 3 * x;
+        }
 
         return answer;
     }
@@ -86,7 +96,7 @@ public class Problems {
     Output: ["1","2","Fizz","4","Buzz","Fizz","7","8","Fizz","Buzz","11","Fizz","13","14","FizzBuzz"]
      */
     public static List<String> fizzBuzz(int n) {
-        List<String> result = new ArrayList<String>();
+        List<String> result = new ArrayList<>();
 
         /*
         Things you'll need to know:
@@ -99,6 +109,17 @@ public class Problems {
         result.add(Integer.toString(5));
          */
         //Your code goes here
+
+        for (int i = 1; i <= n; i++) {
+            if (i % 3 == 0 && i % 5 == 0)
+                result.add("FizzBuzz");
+            else if (i % 3 == 0)
+                result.add("Fizz");
+            else if (i % 5 == 0)
+                result.add("Buzz");
+            else
+                result.add(i + "");
+        }
 
         return result;
     }
@@ -131,7 +152,25 @@ public class Problems {
     public static int[] getSneakyNumbers(int[] nums) {
         int[] answer = new int[2];
 
-        //Your code goes here
+        Map<Integer, Integer> counts = new HashMap<>();
+
+        int foundCount = 0;
+
+        for (int num : nums) {
+            int count = counts.getOrDefault(num , 0) + 1;
+            counts.put(num, count);
+
+            if (count == 2) {
+                answer[foundCount] = num;
+                foundCount++;
+            }
+
+            if (foundCount == 2)
+                return answer;
+        }
+
+
+
 
         return answer;
     }
@@ -159,18 +198,11 @@ public class Problems {
      */
     public static int countKeyChanges(String s) {
         int answer = 0;
-
-        /*
-        Things you'll need to know:
-        To make a new string lowercase or uppercase. Pick one.
-        String lower = s.toLowerCase();
-        String lower = s.toUpperCase();
-
-        To access an individual character of a string
-        lower.charAt(<Position>);
-         */
-        //Your code goes here
-
+        for (int i = 1; i < s.length(); i++) {
+            if (Character.toLowerCase(s.charAt(i)) != Character.toLowerCase(s.charAt(i - 1))) {
+                answer++;
+            }
+        }
         return answer;
     }
 
@@ -199,11 +231,13 @@ public class Problems {
     n = 9 since there are 9 numbers, so all numbers are in the range [0,9]. 8 is the missing number in the range since it does not appear in nums.
      */
     public static int missingNumber(int[] nums) {
-        int answer = 0;
+       int n = nums.length;
+       int expected = n * (n+1) / 2;
+       int actual = 0;
 
-        //Your code goes here
-
-        return answer;
+       for(int num : nums)
+           actual += num;
+       return expected - actual;
     }
 
     /*
@@ -227,11 +261,22 @@ public class Problems {
     The finishing order is [1, 4, 5, 3, 2]. Therefore, the finishing order of your friends is [5, 2].
      */
     public static int[] recoverOrder(int[] order, int[] friends) {
-        int[] answer = new int[friends.length];
+       Set<Integer> friendSet = new HashSet<>();
 
-        //Your code goes here
+       for (int f : friends)
+           friendSet.add(f);
 
-        return answer;
+       int[] result = new int[friends.length];
+       int idx = 0;
+
+       for (int ppl : order) {
+           if (friendSet.contains(ppl)) {
+               result[idx] = ppl;
+               idx++;
+           }
+       }
+
+       return result;
     }
 
     /*
@@ -248,16 +293,18 @@ public class Problems {
     Output: false
      */
     public static boolean checkIfPangram(String sentence) {
-        boolean answer = false;
+       boolean[] seen = new boolean[26];
 
-        /*
-        Things you'll need to know:
-        To test for any letter, you can use 'a' + number. Example: c == 'a' + 2
-        26 letters in the alphabet
-         */
-        //Your code goes here
+       int count = 0;
 
-        return answer;
+       for (char c : sentence.toCharArray()) {
+           int idx  = c - 'a';
+           if (!seen[idx]) {
+               seen[idx] = true;
+               count++;
+           }
+       }
+       return count == 26;
     }
 
     /*
@@ -279,11 +326,18 @@ public class Problems {
     Output: [0,1]
      */
     public static int[] twoSum(int[] nums, int target) {
-        int[] answer = new int[2];
+        Map<Integer, Integer> sol = new HashMap<>();
 
-        //Your code goes here
+        for (int i = 0; i < nums.length; i++) {
+            int complement = target - nums[i];
 
-        return answer;
+            if (sol.containsKey(complement)) {
+                return new int[] {sol.get(complement), i};
+            }
+
+            sol.put(nums[i], i);
+        }
+        throw new IllegalArgumentException("no solution");
     }
 
     /*
@@ -308,17 +362,23 @@ public class Problems {
     Since an empty string reads the same forward and backward, it is a palindrome.
      */
     public static boolean isPalindrome(String s) {
-        boolean answer = false;
+       int left = 0;
+       int right = s.length() - 1;
 
-        /*
-        Things you'll need to know:
-        May be helpful to make the string either upper or lower case.
-        To check if a char is a letter, use Character.isAlphabetic(lower.charAt(<position>)
-        May be helpful to keep track of multiple positions in the string.
-         */
-        //Your code goes here
-
-        return answer;
+       while (left < right) {
+           if (!Character.isLetterOrDigit(s.charAt(left))) {
+               left++;
+           } else if (!Character.isLetterOrDigit(s.charAt(right))) {
+               right--;
+           } else {
+               if (Character.toLowerCase(s.charAt(left)) != Character.toLowerCase(s.charAt(right))) {
+                   return false;
+               }
+               left++;
+               right--;
+           }
+       }
+       return true;
     }
 
 }
