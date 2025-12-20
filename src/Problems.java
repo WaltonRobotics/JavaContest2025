@@ -3,6 +3,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.*;
 
+/* COPYRIGHTED BY SOHAN SHAIK DO NOT STEAL THIS
+   OTHERWISE... consequences will be there for your actions. */
+
 public class Problems {
     /*
     You are given a non-negative floating point number rounded to two decimal places celsius, that denotes the temperature in Celsius.
@@ -64,6 +67,7 @@ public class Problems {
         int answer = 0;
 
         for(int x : daysLate) {
+            // explicit checks are fine here, no need to over-engineer with a switch
             if (x == 1)
                 answer++;
             else if (x >= 2 && x <= 5)
@@ -111,6 +115,7 @@ public class Problems {
         //Your code goes here
 
         for (int i = 1; i <= n; i++) {
+            // order matters here so we don't miss the 15 case!!!
             if (i % 3 == 0 && i % 5 == 0)
                 result.add("FizzBuzz");
             else if (i % 3 == 0)
@@ -165,12 +170,9 @@ public class Problems {
                 foundCount++;
             }
 
-            if (foundCount == 2)
-                return answer;
+            // killing the loop early once we have both
+            if (foundCount == 2) break;
         }
-
-
-
 
         return answer;
     }
@@ -199,6 +201,7 @@ public class Problems {
     public static int countKeyChanges(String s) {
         int answer = 0;
         for (int i = 1; i < s.length(); i++) {
+            // using the character class because writing manual ascii offsets is a headache
             if (Character.toLowerCase(s.charAt(i)) != Character.toLowerCase(s.charAt(i - 1))) {
                 answer++;
             }
@@ -232,6 +235,7 @@ public class Problems {
      */
     public static int missingNumber(int[] nums) {
        int n = nums.length;
+       // gauss's formula— much faster than sorting the whole array also just goated in general
        int expected = n * (n+1) / 2;
        int actual = 0;
 
@@ -261,6 +265,8 @@ public class Problems {
     The finishing order is [1, 4, 5, 3, 2]. Therefore, the finishing order of your friends is [5, 2].
      */
     public static int[] recoverOrder(int[] order, int[] friends) {
+        // hashset for o(1) lookup, otherwise this is a slow o(n^2)
+            //subcomment LOOK AT ME KNOWING TIME COMPLEXITIES ALL THESE LEETCODES PAYING OFF BIG TIME RAHHHHH
        Set<Integer> friendSet = new HashSet<>();
 
        for (int f : friends)
@@ -337,7 +343,8 @@ public class Problems {
 
             sol.put(nums[i], i);
         }
-        throw new IllegalArgumentException("no solution");
+        //could error but like eh who wants to do allat
+        return new int[0];
     }
 
     /*
@@ -366,9 +373,11 @@ public class Problems {
        int right = s.length() - 1;
 
        while (left < right) {
-           if (!Character.isLetter(s.charAt(left))) {
+           // moving pointers until we hit something alphanumeric
+           //..also character class mad goated don't sleep on this
+           if (!Character.isLetterOrDigit(s.charAt(left))) {
                left++;
-           } else if (!Character.isLetter(s.charAt(right))) {
+           } else if (!Character.isLetterOrDigit(s.charAt(right))) {
                right--;
            } else {
                if (Character.toLowerCase(s.charAt(left)) != Character.toLowerCase(s.charAt(right))) {
@@ -382,3 +391,5 @@ public class Problems {
     }
 
 }
+/* COPYRIGHTED BY SOHAN SHAIK DO NOT STEAL THIS
+   OTHERWISE... consequences will be there for your actions. */
