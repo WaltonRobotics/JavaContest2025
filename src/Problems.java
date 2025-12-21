@@ -1,6 +1,8 @@
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.swing.plaf.basic.BasicInternalFrameUI.InternalFramePropertyChangeListener;
+
 public class Problems {
     /*
     You are given a non-negative floating point number rounded to two decimal places celsius, that denotes the temperature in Celsius.
@@ -24,7 +26,8 @@ public class Problems {
     public static double[] convertTemperature(double celsius) {
         double[] answer = new double[2];
 
-        //Your code goes here
+        answer[0] = celsius + 273.15;
+        answer[1] = celsius * 1.8 + 32;
 
         return answer;
     }
@@ -60,7 +63,17 @@ public class Problems {
     public static int lateFee(int[] daysLate) {
         int answer = 0;
 
-        //Your code goes here
+        for (int late : daysLate) {
+            if (late == 1) {
+                answer += 1;
+            }
+            else if (late <= 5) {
+                answer += 2 * late;
+            }
+            else {
+                answer += 3 * late;
+            }
+        }
 
         return answer;
     }
@@ -88,17 +101,23 @@ public class Problems {
     public static List<String> fizzBuzz(int n) {
         List<String> result = new ArrayList<String>();
 
-        /*
-        Things you'll need to know:
-        Modulus operator (%)
-        Logical AND operator (&&)
+        for (int i = 1; i <= n; i++) {
+            boolean mod3 = i % 3 == 0;
+            boolean mod5 = i % 5 == 0;
 
-        Example to add to result list
-        result.add("Fizz");
-        // To add an integer to a string, use Integer.toString()
-        result.add(Integer.toString(5));
-         */
-        //Your code goes here
+            if (mod3 && mod5) {
+                result.add("FizzBuzz");
+            }
+            else if (mod3) {
+                result.add("Fizz");
+            }
+            else if (mod5) {
+                result.add("Buzz");
+            }
+            else {
+                result.add("" + i);
+            }
+        }
 
         return result;
     }
@@ -131,7 +150,15 @@ public class Problems {
     public static int[] getSneakyNumbers(int[] nums) {
         int[] answer = new int[2];
 
-        //Your code goes here
+        int index = 0;
+        for (int i = 0; i < nums.length; i++) {
+            for (int j = 0; j < i; j++) {
+                if (nums[j] == nums[i]) {
+                    answer[index] = nums[i];
+                    index++;
+                }
+            }
+        }
 
         return answer;
     }
@@ -160,16 +187,12 @@ public class Problems {
     public static int countKeyChanges(String s) {
         int answer = 0;
 
-        /*
-        Things you'll need to know:
-        To make a new string lowercase or uppercase. Pick one.
-        String lower = s.toLowerCase();
-        String lower = s.toUpperCase();
-
-        To access an individual character of a string
-        lower.charAt(<Position>);
-         */
-        //Your code goes here
+        s = s.toLowerCase();
+        for (int i = 1; i < s.length(); i++) {
+            if (s.charAt(i) != s.charAt(i - 1)) {
+                answer++;
+            }
+        }
 
         return answer;
     }
@@ -201,7 +224,17 @@ public class Problems {
     public static int missingNumber(int[] nums) {
         int answer = 0;
 
-        //Your code goes here
+        for (int i = 0; i <= nums.length; i++) {
+            boolean flag = true;
+            for (int j = 0; j < nums.length; j++) {
+                if (i == nums[j]) {
+                    flag = false;
+                }
+            }
+            if (flag) {
+                answer = i;
+            }
+        }
 
         return answer;
     }
@@ -229,7 +262,15 @@ public class Problems {
     public static int[] recoverOrder(int[] order, int[] friends) {
         int[] answer = new int[friends.length];
 
-        //Your code goes here
+        int index = 0;
+        for (int i = 0; i < order.length; i++) {
+            for (int j = 0; j < friends.length; j++) {
+                if (order[i] == friends[j]) {
+                    answer[index] = order[i];
+                    index++;
+                }
+            }
+        }
 
         return answer;
     }
@@ -250,12 +291,18 @@ public class Problems {
     public static boolean checkIfPangram(String sentence) {
         boolean answer = false;
 
-        /*
-        Things you'll need to know:
-        To test for any letter, you can use 'a' + number. Example: c == 'a' + 2
-        26 letters in the alphabet
-         */
-        //Your code goes here
+        int count = 0;
+        for (int i = 0; i < 26; i++) {
+            for (int j = 0; j < sentence.length(); j++) {
+                if ('a' + i == sentence.charAt(j)) {
+                    count++;
+                    break;
+                }
+            }
+        }
+        if (count == 26) {
+            answer = true;
+        }
 
         return answer;
     }
@@ -281,7 +328,14 @@ public class Problems {
     public static int[] twoSum(int[] nums, int target) {
         int[] answer = new int[2];
 
-        //Your code goes here
+        for (int i = 0; i < nums.length; i++) {
+            for (int j = 0; j < nums.length; j++) {
+                if (nums[i] + nums[j] == target && i != j) {
+                    answer[1] = i;
+                    answer[0] = j;
+                }
+            }
+        }
 
         return answer;
     }
@@ -308,15 +362,22 @@ public class Problems {
     Since an empty string reads the same forward and backward, it is a palindrome.
      */
     public static boolean isPalindrome(String s) {
-        boolean answer = false;
+        boolean answer = true;
 
-        /*
-        Things you'll need to know:
-        May be helpful to make the string either upper or lower case.
-        To check if a char is a letter, use Character.isAlphabetic(lower.charAt(<position>)
-        May be helpful to keep track of multiple positions in the string.
-         */
-        //Your code goes here
+        s = s.toLowerCase();
+        String clean = "";
+
+        for (int i = 0; i < s.length(); i++) {
+            if (Character.isAlphabetic(s.charAt(i))) {
+                clean += s.charAt(i);
+            }
+        }
+
+        for (int i = 0; i < clean.length(); i++) {
+            if (clean.charAt(i) != clean.charAt(clean.length() - 1 - i)) {
+                answer = false;
+            }
+        }
 
         return answer;
     }
