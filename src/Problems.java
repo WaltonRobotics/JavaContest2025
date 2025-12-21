@@ -26,6 +26,7 @@ public class Problems {
     public static double[] convertTemperature(double celsius) {
         double[] answer = new double[2];
 
+        // just sets the indexes of answer a 0 and 1 to the kelvin and fahrenheit temperatures respectively
         answer[0] = celsius + 273.15;
         answer[1] = celsius * 1.8 + 32;
 
@@ -63,6 +64,7 @@ public class Problems {
     public static int lateFee(int[] daysLate) {
         int answer = 0;
 
+        // iterates through all values in daysLate and adds the corresponding penalty to answer
         for (int late : daysLate) {
             if (late == 1) {
                 answer += 1;
@@ -102,9 +104,11 @@ public class Problems {
         List<String> result = new ArrayList<String>();
 
         for (int i = 1; i <= n; i++) {
+            // sets up booleans for the 2 modulus statements so i dont have to repeat them
             boolean mod3 = i % 3 == 0;
             boolean mod5 = i % 5 == 0;
 
+            // adds the corresponding string to result based on the values of the mod booleans
             if (mod3 && mod5) {
                 result.add("FizzBuzz");
             }
@@ -150,8 +154,11 @@ public class Problems {
     public static int[] getSneakyNumbers(int[] nums) {
         int[] answer = new int[2];
 
+        // the index at which the number is being added
         int index = 0;
+        // iterates thorugh all values in nums
         for (int i = 0; i < nums.length; i++) {
+            // iterates thorugh all values in nums up until the value that i is at
             for (int j = 0; j < i; j++) {
                 if (nums[j] == nums[i]) {
                     answer[index] = nums[i];
@@ -189,6 +196,7 @@ public class Problems {
 
         s = s.toLowerCase();
         for (int i = 1; i < s.length(); i++) {
+            // increments answer every time the current character is a different key than the previous character
             if (s.charAt(i) != s.charAt(i - 1)) {
                 answer++;
             }
@@ -224,10 +232,12 @@ public class Problems {
     public static int missingNumber(int[] nums) {
         int answer = 0;
 
+        // iterates thorugh every number that could possibly be in nums
         for (int i = 0; i <= nums.length; i++) {
+            // checks if i isnt in nums and sets answer to it if so
             boolean flag = true;
-            for (int j = 0; j < nums.length; j++) {
-                if (i == nums[j]) {
+            for (int x : nums) {
+                if (i == x) {
                     flag = false;
                 }
             }
@@ -262,11 +272,14 @@ public class Problems {
     public static int[] recoverOrder(int[] order, int[] friends) {
         int[] answer = new int[friends.length];
 
+        // the index at which the friend will be added
         int index = 0;
-        for (int i = 0; i < order.length; i++) {
-            for (int j = 0; j < friends.length; j++) {
-                if (order[i] == friends[j]) {
-                    answer[index] = order[i];
+        // iterates through every placement
+        for (int place : order) {
+            // iterates thorugh every friend, checks if they are at the current place, and adds them to answer if so
+            for (int friend : friends) {
+                if (place == friend) {
+                    answer[index] = place;
                     index++;
                 }
             }
@@ -292,6 +305,7 @@ public class Problems {
         boolean answer = false;
 
         int count = 0;
+        // iterates through every letter in the alphabet, checks if each letter is present as any character in sentence, and increments count if so
         for (int i = 0; i < 26; i++) {
             for (int j = 0; j < sentence.length(); j++) {
                 if ('a' + i == sentence.charAt(j)) {
@@ -300,6 +314,7 @@ public class Problems {
                 }
             }
         }
+        // count being 26 means 26 letters were present, since the alphabet is 26 letters that means every letter is present
         if (count == 26) {
             answer = true;
         }
@@ -328,6 +343,7 @@ public class Problems {
     public static int[] twoSum(int[] nums, int target) {
         int[] answer = new int[2];
 
+        // iterates through every number in nums, checks if the sum of it and any other number in nums is target, and sets the 2 values in answer to the 2 numbers that add to target if so
         for (int i = 0; i < nums.length; i++) {
             for (int j = 0; j < nums.length; j++) {
                 if (nums[i] + nums[j] == target && i != j) {
@@ -365,14 +381,16 @@ public class Problems {
         boolean answer = true;
 
         s = s.toLowerCase();
-        String clean = "";
 
+        // creates a "clean" string that is just the string lowercased with all non alphanumeric characters removed
+        String clean = "";
         for (int i = 0; i < s.length(); i++) {
-            if (Character.isAlphabetic(s.charAt(i))) {
+            if (Character.isAlphabetic(s.charAt(i)) || Character.isDigit(s.charAt(i))) {
                 clean += s.charAt(i);
             }
         }
 
+        // checks if each character in the clean string is the same as the character equal in distance from the other side of the clean string
         for (int i = 0; i < clean.length(); i++) {
             if (clean.charAt(i) != clean.charAt(clean.length() - 1 - i)) {
                 answer = false;
